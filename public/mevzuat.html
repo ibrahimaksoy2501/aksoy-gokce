@@ -74,9 +74,17 @@
         <label class="mvz-search"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><input type="search" id="mvzq" placeholder="Kanun adı veya numarası ile arayın (ör. 6306, kira, iş)" aria-label="Mevzuatta ara"></label>
         <nav class="mvz-cats" aria-label="Mevzuat kategorileri"><a href="#resmi-gazete">Resmî Gazete</a><a href="#temel">Temel kanunlar</a><a href="#gayrimenkul">Gayrimenkul, kira ve kentsel dönüşüm</a><a href="#ticaret">Ticaret, icra ve iflas</a><a href="#is">İş ve sosyal güvenlik</a><a href="#ceza">Ceza ve ceza muhakemesi</a><a href="#idare">İdare ve vergi</a><a href="#aile">Aile ve çocuk</a><a href="#yabanci">Yabancılar ve vatandaşlık</a><a href="#tuketici">Tüketici, sigorta ve kişisel veriler</a><a href="#yonetmelik">Yönetmelikler</a></nav>
       </div>
-      <aside class="mvz-news" id="resmi-gazete">
-        <h2>Resmî Gazete’den hukuki gelişmeler</h2>
-        <p class="mvz-sub">Resmî Gazete’de yayımlanan kanun değişiklikleri, Cumhurbaşkanlığı kararnameleri, yönetmelikler ve Anayasa Mahkemesi kararları arasından çalışma alanlarımızı ilgilendirenleri seçerek özetliyoruz.</p>
+      <section class="rgf" id="resmi-gazete" aria-labelledby="rgf-h">
+        <div class="rgf-head">
+          <div><h2 id="rgf-h">Resmî Gazete’de bugün ve son günlerde</h2><p>Resmî Gazete’de yayımlanan kanunlar, Cumhurbaşkanlığı kararnameleri ve kararları, yönetmelikler, tebliğler, genelgeler ile Anayasa Mahkemesi, Yargıtay ve Danıştay kararları her gün otomatik olarak listelenir. Atama, ilan ve hukuki nitelik taşımayan yayınlar gösterilmez.</p></div>
+        </div>
+        <div class="rgf-types" id="rgf-types" role="group" aria-label="Yayın türüne göre süz"><button type="button" class="on" data-t="">Tümü</button></div>
+        <div class="rgf-list" id="rgf-list" aria-live="polite"><p class="rgf-msg">Resmî Gazete yükleniyor…</p></div>
+        <div class="rgf-foot"><button type="button" class="btn-mini" id="rgf-more" hidden>Önceki günleri göster</button><a class="rgf-src" href="https://www.resmigazete.gov.tr/" target="_blank" rel="noopener">Kaynak: T.C. Resmî Gazete</a></div>
+      </section>
+      <aside class="mvz-news" id="one-cikan">
+        <h2>Öne çıkan gelişmeler ve yazılarımız</h2>
+        <p class="mvz-sub">Resmî Gazete’de yayımlanan düzenlemelerden çalışma alanlarımızı yakından ilgilendirenleri özetliyor ve yazılarımızda ayrıntılı olarak ele alıyoruz.</p>
         <ul><li><b>30 Eylül 2026</b><span><em class="tp">Anayasa Mahkemesi kararı</em>Türk Medeni Kanunu m. 175’teki yoksulluk nafakasının “süresiz olarak” istenebileceğine ilişkin ibare iptal edildi. İptal hükmü 30 Haziran 2027’de yürürlüğe girecek. <a href="https://www.resmigazete.gov.tr/30.09.2026" target="_blank" rel="noopener">Resmî Gazete</a> · <a href="/yayinlar/bosanma-sebepleri-ve-talepler">Yazımızı okuyun</a></span></li><li><b>4 Şubat 2026</b><span><em class="tp">Yönetmelik</em>6306 sayılı Kanunun Uygulama Yönetmeliği değiştirildi: malikler toplantısı, salt çoğunlukla karar alma, tebligat ve tapu işlemleri yeniden düzenlendi. <a href="https://www.resmigazete.gov.tr/04.02.2026" target="_blank" rel="noopener">Resmî Gazete</a> · <a href="/yayinlar/kentsel-donusum-hukuki-sureci">Yazımızı okuyun</a></span></li><li><b>9 Kasım 2023</b><span><em class="tp">Kanun</em>7471 sayılı Kanun ile kentsel dönüşümde karar nisabı üçte ikiden salt çoğunluğa indirildi ve Kentsel Dönüşüm Başkanlığı kuruldu. <a href="https://www.resmigazete.gov.tr/09.11.2023" target="_blank" rel="noopener">Resmî Gazete</a> · <a href="/yayinlar/kentsel-donusum-hukuki-sureci">Yazımızı okuyun</a></span></li></ul>
       </aside>
       <div class="mvz-group" id="temel">
@@ -167,5 +175,31 @@ document.querySelectorAll('.mvz-group').forEach(function(g){var n=0;g.querySelec
 document.querySelector('.mvz-news').hidden=!!v;document.querySelector('.mvz-empty').hidden=!v||any;});})();
 </script>
 
+<script>
+(function(){var L=document.getElementById('rgf-list');if(!L)return;
+var M=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],G=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+var p=function(n){return(n<10?'0':'')+n},iso=function(d){return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
+var esc=function(t){var e=document.createElement('span');e.textContent=t;return e.innerHTML};
+var now=new Date(Date.now()+(new Date().getTimezoneOffset()+180)*60000),off=0,STEP=7,days=[],sel='',types={},started=false;
+var T=document.getElementById('rgf-types'),more=document.getElementById('rgf-more');
+function render(){var h='',shown=0;days.forEach(function(d){var it=d.items.filter(function(i){return!sel||i.tur===sel});
+ if(!d.ok&&!d.err)return;var dt=new Date(d.tarih+'T12:00:00');
+ h+='<div class="rgf-day"><h3>'+dt.getDate()+' '+M[dt.getMonth()]+' '+dt.getFullYear()+' <span>'+G[dt.getDay()]+(d.sayi?' · Sayı '+d.sayi:'')+'</span></h3>';
+ if(d.err)h+='<p class="rgf-empty">Bu güne ait liste şu an alınamadı. <a href="'+d.kaynak+'" target="_blank" rel="noopener">Resmî Gazete’de görüntüle</a></p>';
+ else if(!it.length)h+='<p class="rgf-empty">'+(sel?'Bu türde yayın yok.':'Bu sayıda hukuki düzenleme bulunmuyor.')+'</p>';
+ else{h+='<ul>';it.forEach(function(i){shown++;h+='<li><span class="tg">'+esc(i.tur)+(i.mukerrer?' · Mükerrer':'')+'</span><a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.baslik)+'</a></li>'});h+='</ul>'}
+ h+='</div>'});
+ L.innerHTML=h||'<p class="rgf-msg">Resmî Gazete yükleniyor…</p>';}
+function addType(t){if(types[t])return;types[t]=1;var b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.t=t;T.appendChild(b)}
+T.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;sel=b.dataset.t;T.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});render()});
+function load(){more.hidden=true;var batch=[];for(var i=0;i<STEP;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-off-i);batch.push(iso(d))}off+=STEP;
+ Promise.all(batch.map(function(t){return fetch('/api/resmi-gazete?tarih='+t).then(function(r){return r.json()}).then(function(j){return j.error?{tarih:t,err:1,items:[],kaynak:j.kaynak||'https://www.resmigazete.gov.tr/'}:{tarih:t,ok:j.yayimlandi,sayi:j.sayi,items:j.items||[]}}).catch(function(){return{tarih:t,err:1,items:[],kaynak:'https://www.resmigazete.gov.tr/fihrist?tarih='+t}})}))
+ .then(function(r){days=days.concat(r);r.forEach(function(d){d.items.forEach(function(i){addType(i.tur)})});
+  if(days.every(function(d){return d.err}))L.innerHTML='<p class="rgf-msg">Resmî Gazete listesine şu an ulaşılamıyor. <a href="https://www.resmigazete.gov.tr/" target="_blank" rel="noopener">Resmî Gazete’yi doğrudan görüntüleyin</a>.</p>';else render();more.hidden=false})}
+function start(){if(started)return;started=true;load()}
+if('IntersectionObserver'in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();start()}},{rootMargin:'400px'});o.observe(L)}else start();
+more.addEventListener('click',load);
+})();
+</script>
 </body>
 </html>
