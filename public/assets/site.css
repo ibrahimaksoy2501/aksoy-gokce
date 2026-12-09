@@ -312,3 +312,39 @@ a.ic:hover{transform:scale(1.08);box-shadow:0 6px 16px rgba(184,145,58,.4)}
 @media(min-width:961px){.m-a .posts>.post.feat:first-child{grid-column:1/-1}.m-a .posts>.post.feat:first-child~.post:last-child:nth-child(3n+2){grid-column:2}}
 
 .m-a .person[id]{scroll-margin-top:110px}.m-a a.ph{display:block;overflow:hidden}.m-a a.ph img{transition:transform .35s ease}.m-a a.ph:hover img{transform:scale(1.04)}.m-a .person .plink{color:inherit;text-decoration:none}.m-a .person .plink:hover{text-decoration:underline;text-underline-offset:4px}
+/* mevzuat */
+.m-a .mvz-top{display:flex;flex-direction:column;gap:18px;margin-bottom:34px}
+.m-a .mvz-search{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:0 18px;max-width:640px}
+.m-a .mvz-search .i{width:22px;height:22px;color:var(--gold-d);flex:none}
+.m-a .mvz-search input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 16px/1.2 Manrope,sans-serif;padding:16px 0;color:var(--ink)}
+.m-a .mvz-search:focus-within{border-color:var(--gold)}
+.m-a .mvz-cats{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.m-a .mvz-cats a{font:600 13px/1 Manrope,sans-serif;letter-spacing:0;padding:9px 14px;border:1px solid var(--line);border-radius:99px;background:#fff;white-space:normal}
+.m-a .mvz-cats a:hover{border-color:var(--gold);color:var(--gold-d)}
+.m-a .mvz-news{background:var(--ivory);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px;padding:22px 26px;margin-bottom:44px}
+.m-a .mvz-news h2{font-size:24px;margin:0 0 12px}
+.m-a .mvz-news ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.m-a .mvz-news li{display:grid;grid-template-columns:130px 1fr;gap:14px;font-size:15px;line-height:1.6;color:var(--muted)}
+.m-a .mvz-news li b{color:var(--ink);font-family:Manrope,sans-serif}
+.m-a .mvz-news a,.m-a .mvz-note a{color:var(--gold-d);font-weight:700}
+.m-a .mvz-group{margin-bottom:44px;scroll-margin-top:110px}
+.m-a .mvz-group h2{display:flex;align-items:center;gap:14px;font-size:28px;margin:0 0 16px}
+.m-a .mvz-group h2 .ic{width:46px;height:46px;font-size:22px;flex:none}
+.m-a .laws{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.m-a .law{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.m-a .law .lt{display:flex;align-items:flex-start;gap:16px;min-width:0}
+.m-a .law .no{flex:none;min-width:54px;text-align:center;font:700 14px/1 Manrope,sans-serif;color:var(--gold-d);background:var(--cream);border-radius:3px;padding:8px 6px}
+.m-a .law h3{font:700 17px/1.35 Manrope,sans-serif;margin:0 0 4px;color:var(--ink)}
+.m-a .law p{margin:0;font-size:14.5px;color:var(--muted)}
+.m-a .law .la{display:flex;align-items:center;gap:14px;flex:none}
+.m-a .btn-mini{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 Manrope,sans-serif;padding:10px 14px;border:1px solid var(--gold);border-radius:3px;color:var(--gold-d);white-space:nowrap}
+.m-a .btn-mini .i{width:15px;height:15px}
+.m-a .btn-mini:hover{background:var(--gold-grad);color:var(--ink);border-color:transparent}
+.m-a .law .rel{font:600 13px/1.2 Manrope,sans-serif;color:var(--muted);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.m-a .law .rel:hover{color:var(--gold-d)}
+.m-a .mvz-note{max-width:60em;color:var(--muted);line-height:1.7}
+.m-a .mvz-empty{padding:20px;background:var(--ivory);border:1px solid var(--line);border-radius:4px}
+.m-a .mvz-disc{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:10px}
+@media(max-width:640px){.m-a .law{flex-direction:column;align-items:stretch;gap:12px}.m-a .law .la{padding-left:70px}.m-a .mvz-news{padding:18px}.m-a .mvz-news li{grid-template-columns:1fr;gap:2px}.m-a .mvz-group h2{font-size:23px}}
+.m-a .law[hidden],.m-a .mvz-group[hidden],.m-a .mvz-news[hidden],.m-a .mvz-empty[hidden]{display:none}
+@media(min-width:1201px){.m-a .hdr .wrap{gap:22px}.m-a nav{gap:18px}.m-a .hdr-phone{font-size:0;gap:0}}
