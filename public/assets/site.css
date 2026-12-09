@@ -310,3 +310,5 @@ a.ic:hover{transform:scale(1.08);box-shadow:0 6px 16px rgba(184,145,58,.4)}
 /* ===== makale ===== */
 .m-a .ameta{margin:18px 0 0;font:600 12.5px/1 Cinzel,serif;letter-spacing:.1em;color:var(--gold-d)}
 @media(min-width:961px){.m-a .posts>.post.feat:first-child{grid-column:1/-1}.m-a .posts>.post.feat:first-child~.post:last-child:nth-child(3n+2){grid-column:2}}
+
+.m-a .person[id]{scroll-margin-top:110px}.m-a a.ph{display:block;overflow:hidden}.m-a a.ph img{transition:transform .35s ease}.m-a a.ph:hover img{transform:scale(1.04)}.m-a .person .plink{color:inherit;text-decoration:none}.m-a .person .plink:hover{text-decoration:underline;text-underline-offset:4px}
