@@ -10,3 +10,11 @@ Website of Aksoy & Gökçe Hukuk ve Danışmanlık Bürosu. The site lives in `p
 ## Deploy
 
 Cloudflare deploys the `main` branch automatically. Always commit and push site changes directly to `main`.
+
+## Makaleler
+
+- Her makaleyi yayınlamadan önce kanun maddelerini resmî metinden (mevzuat.gov.tr, Resmî Gazete) doğrula; madde numarası, süre ve şartları metinle karşılaştır.
+- Yargıtay ve diğer yüksek mahkeme kararlarına yalnızca künyesi (daire, E., K.) ve içeriği en az iki bağımsız kaynakta aynı şekilde geçiyorsa atıf yap; doğrulanamayan karar numarası yazma. Kullanılan kararları makalenin sonunda listele.
+- Doğrulanamayan veya tartışmalı konuları kesin ifadeyle yazma; kullanıcıya hangi noktaların doğrulandığını, hangilerinin doğrulanamadığını bildir.
+- mevzuat.gov.tr'den indirirken tarayıcı User-Agent başlığı kullan (ör. `curl -A "Mozilla/5.0 ..." https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6102.pdf`); PDF'ler `pdftotext` ile okunur.
+- Yayınlarımız sayfasında öne çıkan (siyah) kart kentsel dönüşüm makalesi olarak kalır; yeni makaleler onun hemen arkasına eklenir ve `sitemap.xml`'e eklenir.
